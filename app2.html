@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login to </title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#2193b0,#6dd5ed);
+}
+
+.login-box{
+    background:#fff;
+    width:350px;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.login-box h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#333;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    color:#555;
+    font-size:14px;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+    outline:none;
+}
+
+.input-group input:focus{
+    border-color:#2193b0;
+}
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.options a{
+    text-decoration:none;
+    color:#2193b0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#2193b0;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#176b87;
+}
+
+.signup{
+    text-align:center;
+    margin-top:20px;
+}
+
+.signup a{
+    text-decoration:none;
+    color:#2193b0;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="login-box">
+
+<h2>Login</h2>
+
+<form id="loginForm">
+
+<div class="input-group">
+<label>Email</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter your password" required>
+</div>
+
+<div class="options">
+<label>
+<input type="checkbox"> Remember Me
+</label>
+
+<a class="front-link" href="app3.html">Forget password</a>
+</div>
+
+<button type="submit">login</a></button>
+
+</form>
+
+<div class="signup">
+
+<a href="signup.html"></a>
+</div>
+
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+     // Redirect to new trillionaire car collection
+         window.location.href = "app4.html";
+    }
+);
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Back Link</title>
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    position:relative;
+    font-family:Arial, sans-serif;
+}
+
+.back-link{
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#007BFF;
+    color:white;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:8px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.back-link:hover{
+    background:#0056b3;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Your page content goes here -->
+
+<a class="back-link" href="app.html">Back</a>
+
+</body>
+</html>

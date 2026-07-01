@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUTOMOTIVE LUXURY CAR LIMITED</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(135deg,#4facfe,#00c6fb);
+}
+
+.container{
+    width:400px;
+    background:#fff;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.container h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#333;
+}
+
+.input-box{
+    margin-bottom:18px;
+}
+
+.input-box label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:bold;
+    color:#444;
+}
+
+.input-box input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+}
+
+.input-box input:focus{
+    outline:none;
+    border-color:#4facfe;
+}
+
+button{
+    width:100%;
+    padding:13px;
+    background:#4facfe;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2196f3;
+}
+
+.login-link{
+    text-align:center;
+    margin-top:20px;
+}
+
+.login-link a{
+    text-decoration:none;
+    color:#4facfe;
+    font-weight:bold;
+}
+
+.login-link a:hover{
+    text-decoration:underline;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Create Account</h2>
+
+<form id="signupForm">
+
+<div class="input-box">
+<label>Full Name</label>
+<input type="text" id="fullname" required>
+</div>
+
+<div class="input-box">
+<label>Username</label>
+<input type="text" id="username" required>
+</div>
+
+<div class="input-box">
+<label>Email Address</label>
+<input type="email" id="email" required>
+</div>
+
+<div class="input-box">
+<label>Password</label>
+<input type="password" id="password" required>
+</div>
+
+<div class="input-box">
+<label>Confirm Password</label>
+<input type="password" id="confirmPassword" required>
+</div>
+
+<button type="submit">Create Account </button>
+
+</form>
+
+<div class="login-link">
+Already have an account?
+<a class="front-link" href="app2.html">login</a></button>
+</div>
+         <a class="front-link" href="app4.html"></a>
+</div>
+
+<script>
+
+document.getElementById("signupForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let password=document.getElementById("password").value;
+let confirm=document.getElementById("confirmPassword").value;
+
+if(password!==confirm){
+    alert("Passwords do not match!");
+    return;
+}
+
+alert("Account created successfully!"); 
+
+// Redirect to new trillionaire car collection
+window.location.href = "app4.html"; 
+
+});
+
+</script>
+
+</body>
+</html>
