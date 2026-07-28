@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRED AI ASSISTANT</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+display:flex;
+height:100vh;
+overflow:hidden;
+}
+
+.sidebar{
+width:260px;
+background:#111827;
+padding:20px;
+display:flex;
+flex-direction:column;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:25px;
+}
+
+.logo svg{
+width:55px;
+height:55px;
+}
+
+.logo h2{
+font-size:20px;
+line-height:1.2;
+}
+
+.newchat{
+background:#2563eb;
+padding:12px;
+border:none;
+border-radius:10px;
+color:white;
+cursor:pointer;
+font-size:16px;
+margin-bottom:20px;
+}
+
+.newchat:hover{
+background:#1d4ed8;
+}
+
+.chatlist{
+flex:1;
+overflow:auto;
+}
+
+.chatitem{
+padding:12px;
+background:#1f2937;
+border-radius:8px;
+margin-bottom:10px;
+cursor:pointer;
+}
+
+.main{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+.header{
+height:70px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+background:#111827;
+border-bottom:1px solid #374151;
+}
+
+.header h1{
+font-size:22px;
+}
+
+.chat{
+flex:1;
+padding:30px;
+overflow:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.message{
+max-width:70%;
+padding:15px;
+border-radius:15px;
+line-height:1.5;
+}
+
+.user{
+align-self:flex-end;
+background:#2563eb;
+}
+
+.ai{
+align-self:flex-start;
+background:#1f2937;
+}
+
+.input-area{
+display:flex;
+padding:20px;
+gap:10px;
+background:#111827;
+}
+
+textarea{
+flex:1;
+height:60px;
+resize:none;
+padding:15px;
+font-size:16px;
+border:none;
+outline:none;
+border-radius:12px;
+background:#1f2937;
+color:white;
+}
+
+button.send{
+padding:15px 22px;
+background:#7c3aed;
+border:none;
+color:white;
+border-radius:12px;
+font-size:16px;
+cursor:pointer;
+}
+
+button.send:hover{
+background:#6d28d9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+
+<svg viewBox="0 0 100 100">
+<defs>
+<linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#2563EB"/>
+<stop offset="100%" stop-color="#7C3AED"/>
+</linearGradient>
+</defs>
+
+<circle cx="50" cy="50" r="45" fill="url(#grad)"/>
+
+<path d="M50 25
+L60 38
+L75 40
+L64 52
+L67 68
+L50 60
+L33 68
+L36 52
+L25 40
+L40 38Z"
+fill="white"/>
+
+</svg>
+
+<h2>FRED AI<br>ASSISTANT</h2>
+
+</div>
+
+<button class="newchat">+ New Chat</button>
+
+<div class="chatlist">
+<div class="chatitem">Welcome</div>
+<div class="chatitem">Ask Anything</div>
+<div class="chatitem">Coding Help</div>
+</div>
+
+</div>
+
+<div class="main">
+
+<div class="header">
+<h1>FRED AI ASSISTANT</h1>
+<span>🚀 AI Powered</span>
+</div>
+
+<div class="chat" id="chat">
+
+<div class="message ai">
+👋 Hello! I'm <b>FRED AI ASSISTANT</b>.<br><br>
+How can I help you today?
+</div>
+
+</div>
+
+<div class="input-area">
+
+<textarea
+id="prompt"
+placeholder="Type your message..."></textarea>
+
+<button class="send" onclick="sendMessage()">Send</button>
+
+</div>
+
+</div>
+
+<script>
+
+function sendMessage(){
+
+const input=document.getElementById("prompt");
+const chat=document.getElementById("chat");
+
+if(input.value.trim()=="") return;
+
+const user=document.createElement("div");
+user.className="message user";
+user.innerHTML=input.value;
+
+chat.appendChild(user);
+
+const ai=document.createElement("div");
+ai.className="message ai";
+
+setTimeout(()=>{
+ai.innerHTML=
+"<b>FRED AI:</b><br>" +
+"Thanks for your message!<br><br>" +
+"This is the demo interface. Connect it to an AI API (such as OpenAI or another compatible provider) to generate real responses.";
+chat.appendChild(ai);
+chat.scrollTop=chat.scrollHeight;
+},600);
+
+input.value="";
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+</script>
+
+</body>
+</html>
